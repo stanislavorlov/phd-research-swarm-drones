@@ -1,0 +1,67 @@
+== D_sense6 seed 3  opts={'k': 6.0, 'd': 128, 'mdn_k': 5, 'chunk': 4, 'obs_extra': False, 'k_a': 6.0, 'bcast': 6, 'n_agents': 8, 'n_users': 32, 'n_channels': 3, 'world': 20.0, 'alpha': 2.5}  device=cuda  args={'k': 6.0, 'n_agents': 8, 'n_users': 32, 'n_channels': 3, 'world': 20.0, 'alpha': 2.5, 'd': 128, 'head': 'mdn', 'mdn_k': 5, 'chunk': 4, 'obs_extra': False, 'k_a': 6.0, 'bcast': 6, 'no_aug': False, 'epochs0': 300, 'bs': 2048, 'lr': 0.002, 'wd': 0.0001, 'w_chunk': 0.5, 'device': 'cuda', 'seed': 3, 'train_data': 'data/expert_train.pt', 'val_data': 'data/expert_val.pt', 'plan_restarts': 4, 'plan_rounds': 4, 'plan_iters': 80, 'plan_energy': None, 'name': 'D_sense6', 'out': 'results2', 'rounds': 8, 'scen': 256, 'epochs_round': 30, 'beta0': 0.5, 'noise': 0.05, 'n_monitor': 128, 'n_final': 256, 'final': True, 'smoke': False, 'force': False}
+round-0 rows: train 96000  val 16000  (1s)
+monitor refs: stay-put 49.83  expert 117.05  (12s)
+-- round 0: BC 300 epochs
+    ep    1/300  loss   2.6748 | EMA train mse0 0.1494 acc 0.338 | val mse0 0.1499 acc 0.300 | 1s
+    ep   30/300  loss  -0.6950 | EMA train mse0 0.0991 acc 0.880 | val mse0 0.0944 acc 0.868 | 20s
+    ep   60/300  loss  -0.9024 | EMA train mse0 0.0957 acc 0.881 | val mse0 0.0901 acc 0.869 | 42s
+    ep   90/300  loss  -0.9167 | EMA train mse0 0.0932 acc 0.882 | val mse0 0.0884 acc 0.869 | 64s
+    ep  120/300  loss  -0.9860 | EMA train mse0 0.0924 acc 0.884 | val mse0 0.0874 acc 0.869 | 85s
+    ep  150/300  loss  -1.2198 | EMA train mse0 0.0905 acc 0.885 | val mse0 0.0875 acc 0.869 | 107s
+    ep  180/300  loss  -1.0943 | EMA train mse0 0.0908 acc 0.885 | val mse0 0.0882 acc 0.869 | 126s
+    ep  210/300  loss  -1.1076 | EMA train mse0 0.0905 acc 0.885 | val mse0 0.0884 acc 0.868 | 147s
+    ep  240/300  loss  -1.1957 | EMA train mse0 0.0908 acc 0.885 | val mse0 0.0886 acc 0.868 | 168s
+    ep  270/300  loss  -1.1602 | EMA train mse0 0.0907 acc 0.886 | val mse0 0.0887 acc 0.868 | 188s
+    ep  300/300  loss  -1.2443 | EMA train mse0 0.0906 acc 0.886 | val mse0 0.0891 acc 0.868 | 209s
+[round 0] closed-loop 86.19  expert-normalised 0.527  val mse0 0.0891 acc 0.868
+-- round 1: collected 40960 rows  beta 0.500  mixed-rollout return 114.42  plan 5.0s/step  total 109s
+    ep    1/30  loss  -0.9513 | EMA train mse0 0.1002 acc 0.877 | val mse0 0.0915 acc 0.869 | 1s
+    ep   10/30  loss  -0.9739 | EMA train mse0 0.0999 acc 0.879 | val mse0 0.0899 acc 0.868 | 10s
+    ep   20/30  loss  -1.0374 | EMA train mse0 0.0996 acc 0.878 | val mse0 0.0899 acc 0.869 | 20s
+    ep   30/30  loss  -1.1696 | EMA train mse0 0.1001 acc 0.878 | val mse0 0.0902 acc 0.868 | 29s
+[round 1] closed-loop 93.01  expert-normalised 0.638  val mse0 0.0902 acc 0.868  {'beta': 0.5, 'collect_return': 114.41777038574219}
+-- round 2: collected 40960 rows  beta 0.250  mixed-rollout return 109.05  plan 5.0s/step  total 109s
+    ep    1/30  loss  -0.9123 | EMA train mse0 0.1058 acc 0.876 | val mse0 0.0910 acc 0.867 | 1s
+    ep   10/30  loss  -0.9029 | EMA train mse0 0.1058 acc 0.876 | val mse0 0.0910 acc 0.869 | 13s
+    ep   20/30  loss  -1.0165 | EMA train mse0 0.1058 acc 0.876 | val mse0 0.0911 acc 0.869 | 25s
+    ep   30/30  loss  -0.9628 | EMA train mse0 0.1058 acc 0.876 | val mse0 0.0919 acc 0.868 | 38s
+[round 2] closed-loop 102.42  expert-normalised 0.771  val mse0 0.0919 acc 0.868  {'beta': 0.25, 'collect_return': 109.05259704589844}
+-- round 3: collected 40960 rows  beta 0.125  mixed-rollout return 106.27  plan 4.9s/step  total 108s
+    ep    1/30  loss  -0.9023 | EMA train mse0 0.1078 acc 0.872 | val mse0 0.0924 acc 0.867 | 2s
+    ep   10/30  loss  -0.8443 | EMA train mse0 0.1083 acc 0.873 | val mse0 0.0927 acc 0.868 | 16s
+    ep   20/30  loss  -0.9422 | EMA train mse0 0.1078 acc 0.874 | val mse0 0.0923 acc 0.868 | 31s
+    ep   30/30  loss  -0.9339 | EMA train mse0 0.1075 acc 0.874 | val mse0 0.0931 acc 0.868 | 47s
+[round 3] closed-loop 101.58  expert-normalised 0.755  val mse0 0.0931 acc 0.868  {'beta': 0.125, 'collect_return': 106.26931762695312}
+-- round 4: collected 40960 rows  beta 0.062  mixed-rollout return 103.15  plan 4.9s/step  total 108s
+    ep    1/30  loss  -0.8119 | EMA train mse0 0.1118 acc 0.870 | val mse0 0.0940 acc 0.868 | 2s
+    ep   10/30  loss  -0.8017 | EMA train mse0 0.1109 acc 0.871 | val mse0 0.0935 acc 0.868 | 18s
+    ep   20/30  loss  -0.9218 | EMA train mse0 0.1108 acc 0.871 | val mse0 0.0943 acc 0.868 | 37s
+    ep   30/30  loss  -0.9215 | EMA train mse0 0.1104 acc 0.871 | val mse0 0.0949 acc 0.868 | 56s
+[round 4] closed-loop 104.18  expert-normalised 0.795  val mse0 0.0949 acc 0.868  {'beta': 0.0625, 'collect_return': 103.15269470214844}
+-- round 5: collected 40960 rows  beta 0.031  mixed-rollout return 105.83  plan 4.9s/step  total 108s
+    ep    1/30  loss  -0.8063 | EMA train mse0 0.1176 acc 0.863 | val mse0 0.0943 acc 0.867 | 2s
+    ep   10/30  loss  -0.6505 | EMA train mse0 0.1168 acc 0.864 | val mse0 0.0949 acc 0.868 | 21s
+    ep   20/30  loss  -0.8635 | EMA train mse0 0.1153 acc 0.865 | val mse0 0.0941 acc 0.869 | 43s
+    ep   30/30  loss  -0.8899 | EMA train mse0 0.1158 acc 0.865 | val mse0 0.0946 acc 0.869 | 64s
+[round 5] closed-loop 104.67  expert-normalised 0.808  val mse0 0.0946 acc 0.869  {'beta': 0.03125, 'collect_return': 105.82743072509766}
+-- round 6: collected 40960 rows  beta 0.016  mixed-rollout return 104.21  plan 4.8s/step  total 107s
+    ep    1/30  loss  -0.7088 | EMA train mse0 0.1184 acc 0.865 | val mse0 0.0961 acc 0.868 | 3s
+    ep   10/30  loss  -0.7749 | EMA train mse0 0.1175 acc 0.865 | val mse0 0.0957 acc 0.869 | 25s
+    ep   20/30  loss  -0.7431 | EMA train mse0 0.1170 acc 0.866 | val mse0 0.0957 acc 0.869 | 49s
+    ep   30/30  loss  -0.8858 | EMA train mse0 0.1169 acc 0.866 | val mse0 0.0963 acc 0.869 | 74s
+[round 6] closed-loop 104.26  expert-normalised 0.800  val mse0 0.0963 acc 0.869  {'beta': 0.015625, 'collect_return': 104.20726013183594}
+-- round 7: collected 40960 rows  beta 0.008  mixed-rollout return 105.14  plan 4.9s/step  total 108s
+    ep    1/30  loss  -0.6002 | EMA train mse0 0.1156 acc 0.864 | val mse0 0.0966 acc 0.868 | 3s
+    ep   10/30  loss  -0.8559 | EMA train mse0 0.1150 acc 0.863 | val mse0 0.0966 acc 0.869 | 27s
+    ep   20/30  loss  -0.9749 | EMA train mse0 0.1134 acc 0.864 | val mse0 0.0966 acc 0.869 | 55s
+    ep   30/30  loss  -0.8781 | EMA train mse0 0.1144 acc 0.865 | val mse0 0.0965 acc 0.869 | 82s
+[round 7] closed-loop 104.35  expert-normalised 0.806  val mse0 0.0965 acc 0.869  {'beta': 0.0078125, 'collect_return': 105.13943481445312}
+-- round 8: collected 40960 rows  beta 0.004  mixed-rollout return 106.34  plan 4.9s/step  total 109s
+    ep    1/30  loss  -0.7114 | EMA train mse0 0.1169 acc 0.864 | val mse0 0.0956 acc 0.869 | 3s
+    ep   10/30  loss  -0.7949 | EMA train mse0 0.1164 acc 0.866 | val mse0 0.0949 acc 0.869 | 30s
+    ep   20/30  loss  -0.8122 | EMA train mse0 0.1151 acc 0.865 | val mse0 0.0953 acc 0.869 | 61s
+    ep   30/30  loss  -0.8234 | EMA train mse0 0.1145 acc 0.866 | val mse0 0.0939 acc 0.868 | 91s
+[round 8] closed-loop 104.03  expert-normalised 0.798  val mse0 0.0939 acc 0.868  {'beta': 0.00390625, 'collect_return': 106.34258270263672}
+best round by monitor: 5  norm 0.808
+FINAL (best round 5): student 105.93 stay 51.08 expert 118.89 norm 0.802  paired vs stay +54.85 (52.42959213256836, 57.3549919128418)
+wrote results2/D_sense6/seed3/summary.json

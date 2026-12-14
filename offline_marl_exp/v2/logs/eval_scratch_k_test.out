@@ -1,0 +1,13 @@
+seeds 900000..901023 (n=1024), planner strong++: stay 50.56 expert 121.73 denominator 71.17
+start A9_k3      [65.11 64.38 64.37]  mean   64.62  norm 0.198  outage 0.0883
+start A9_k10     [90.73 89.68 89.84]  mean   90.08  norm 0.555  outage 0.0224
+start A9_k15     [102.54 102.6  102.81]  mean  102.65  norm 0.732  outage 0.0206
+
+tag                arm        n  per-seed return                mean     norm   95% CI over seeds   outage
+scratch_k3_4500    masked     3  [76.79 73.85 76.09]            75.57   0.351  [73.85, 76.79]  0.1522
+scratch_k10_4500   masked     3  [97.51 97.25 92.46]            95.74   0.635  [92.46, 97.51]  0.0951
+scratch_k15_4500   masked     3  [101.3   90.99 100.26]         97.52   0.660  [90.99, 101.30]  0.0844
+
+gain over the start student (same seeds, same seed set):
+
+wrote results2/final/scratch_k_test.json

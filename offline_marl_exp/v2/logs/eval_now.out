@@ -1,0 +1,15 @@
+reference planner 'strong++': {'restarts': 32, 'rounds': 16, 'adam_iters': 160}
+radius_test seeds 900000..901023: stay-put 50.56  expert 121.73  (denominator 71.17; normalised scores are specific to THIS seed set)
+
+config      n      norm (mean, 95% CI over seeds)    return  per-seed norm
+A9_k3       3     0.203 [0.200, 0.209]                 64.62  [0.209 0.2   0.2  ]
+A7          3     0.353 [0.350, 0.355]                 75.67  [0.355 0.354 0.35 ]
+A9_k10      3     0.546 [0.539, 0.556]                 90.08  [0.556 0.539 0.542]
+A9_k15      3     0.725 [0.723, 0.726]                102.65  [0.723 0.726 0.726]
+A8_kinf     3     0.799 [0.789, 0.809]                108.04  [0.809 0.799 0.789]
+wrote results2/final/final_eval_radius_test_strong++.json
+
+1024 scenarios from seed 900000; reference file found
+  stay_put     return    50.56   normalized 0.000   outage 0.1276
+  lloyd_sense  return    32.05   normalized -0.260   outage 0.2537
+  local_sense  return    19.42   normalized -0.438   outage 0.7324

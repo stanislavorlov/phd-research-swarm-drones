@@ -1,0 +1,21 @@
+seeds 900000..901023 (n=1024), planner strong++: stay 50.56 expert 121.73 denominator 71.17
+start L125_pairs [69.12 72.62 66.99 66.23 68.66]  mean   68.72  norm 0.255  outage 0.0871
+start P0_pairs   [73.48 75.   69.81 74.18 73.65]  mean   73.22  norm 0.318  outage 0.0758
+start P05_pairs  [83.34 78.98 81.07 83.06 82.99]  mean   81.89  norm 0.440  outage 0.0606
+start P_rand     [74.13 76.8  73.13 72.75 74.37]  mean   74.24  norm 0.333  outage 0.0708
+start P_hard     [85.17 85.8  85.32 91.23 87.9 ]  mean   87.08  norm 0.513  outage 0.0602
+start Q_strong   [86.58 82.61 85.74 85.13 81.46]  mean   84.30  norm 0.474  outage 0.0645
+
+tag                arm        n  per-seed return                mean     norm   95% CI over seeds   outage
+ft_L125_pairs      masked     3  [99.33 96.13 98.26]            97.91   0.665  [96.13, 99.33]  0.0711
+ft_P0_pairs        masked     3  [100.09 101.86  96.78]         99.58   0.689  [96.78, 101.86]  0.0804
+ft_P05_pairs       masked     3  [98.74 99.03 98.03]            98.60   0.675  [98.03, 99.03]  0.0734
+ft_P_rand          masked     3  [98.8  98.23 99.96]            99.00   0.681  [98.23, 99.96]  0.0812
+ft_hard            masked     5  [104.77 102.66 104.55 102.64 103.51]  103.62   0.746  [102.82, 104.43]  0.0754
+ft_bc              masked     5  [104.6  102.65 103.09 101.02 104.42]  103.15   0.739  [102.02, 104.22]  0.0805
+ft_scratch_heads   masked     3  [42.21 50.38 51.04]            47.88  -0.038  [42.21, 51.04]  0.1600
+
+gain over the start student (same seeds, same seed set):
+
+wrote results2/final/ft_more_test.json
+EVAL_DONE

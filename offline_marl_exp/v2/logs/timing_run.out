@@ -1,0 +1,104 @@
+== T_dagger seed 9  opts={'k': 6.0, 'd': 128, 'mdn_k': 5, 'chunk': 4, 'obs_extra': False, 'k_a': 6.0, 'bcast': 6, 'n_agents': 8, 'n_users': 32, 'n_channels': 3, 'world': 20.0, 'alpha': 2.5}  device=cpu  args={'k': 6.0, 'n_agents': 8, 'n_users': 32, 'n_channels': 3, 'world': 20.0, 'alpha': 2.5, 'd': 128, 'head': 'mdn', 'mdn_k': 5, 'chunk': 4, 'obs_extra': False, 'k_a': 6.0, 'bcast': 6, 'no_aug': False, 'epochs0': 300, 'bs': 2048, 'lr': 0.002, 'wd': 0.0001, 'w_chunk': 0.5, 'device': 'cpu', 'seed': 9, 'train_data': 'data/expert_train.pt', 'val_data': 'data/expert_val.pt', 'plan_restarts': 4, 'plan_rounds': 4, 'plan_iters': 80, 'plan_energy': None, 'name': 'T_dagger', 'out': 'results2', 'rounds': 8, 'scen': 256, 'epochs_round': 30, 'beta0': 0.5, 'noise': 0.05, 'n_monitor': 128, 'n_final': 256, 'final': True, 'smoke': False, 'force': False}
+round-0 rows: train 96000  val 16000  (1s)
+monitor refs: stay-put 49.83  expert 117.04  (70s)
+-- round 0: BC 300 epochs
+    ep    1/300  loss   2.6647 | EMA train mse0 0.1550 acc 0.594 | val mse0 0.1554 acc 0.588 | 53s
+    ep   30/300  loss  -0.4945 | EMA train mse0 0.0984 acc 0.877 | val mse0 0.0938 acc 0.867 | 1368s
+    ep   60/300  loss  -0.8443 | EMA train mse0 0.0952 acc 0.878 | val mse0 0.0911 acc 0.868 | 2815s
+    ep   90/300  loss  -0.8664 | EMA train mse0 0.0936 acc 0.879 | val mse0 0.0892 acc 0.870 | 4206s
+    ep  120/300  loss  -1.0167 | EMA train mse0 0.0942 acc 0.879 | val mse0 0.0892 acc 0.871 | 5582s
+    ep  150/300  loss  -1.0863 | EMA train mse0 0.0938 acc 0.880 | val mse0 0.0885 acc 0.870 | 6953s
+    ep  180/300  loss  -1.1522 | EMA train mse0 0.0938 acc 0.880 | val mse0 0.0888 acc 0.870 | 8357s
+    ep  210/300  loss  -1.1349 | EMA train mse0 0.0937 acc 0.881 | val mse0 0.0887 acc 0.869 | 10032s
+    ep  240/300  loss  -1.1701 | EMA train mse0 0.0925 acc 0.880 | val mse0 0.0893 acc 0.869 | 11840s
+    ep  270/300  loss  -1.2355 | EMA train mse0 0.0925 acc 0.881 | val mse0 0.0889 acc 0.869 | 13717s
+    ep  300/300  loss  -1.2062 | EMA train mse0 0.0925 acc 0.881 | val mse0 0.0894 acc 0.869 | 15551s
+[round 0] closed-loop 87.99  expert-normalised 0.552  val mse0 0.0894 acc 0.869
+-- round 1: collected 40960 rows  beta 0.500  mixed-rollout return 115.23  plan 85.0s/step  total 1708s
+    ep    1/30  loss  -1.0016 | EMA train mse0 0.1003 acc 0.879 | val mse0 0.0901 acc 0.869 | 68s
+    ep   10/30  loss  -1.0681 | EMA train mse0 0.0991 acc 0.878 | val mse0 0.0899 acc 0.869 | 630s
+    ep   20/30  loss  -1.1604 | EMA train mse0 0.0992 acc 0.879 | val mse0 0.0905 acc 0.869 | 1252s
+    ep   30/30  loss  -1.1720 | EMA train mse0 0.0988 acc 0.879 | val mse0 0.0906 acc 0.869 | 1874s
+[round 1] closed-loop 94.10  expert-normalised 0.649  val mse0 0.0906 acc 0.869  {'beta': 0.5, 'collect_return': 115.23137664794922}
+-- round 2: collected 40960 rows  beta 0.250  mixed-rollout return 109.84  plan 70.2s/step  total 1410s
+    ep    1/30  loss  -0.9321 | EMA train mse0 0.1047 acc 0.876 | val mse0 0.0906 acc 0.868 | 88s
+    ep   10/30  loss  -0.9432 | EMA train mse0 0.1045 acc 0.877 | val mse0 0.0914 acc 0.869 | 829s
+    ep   20/30  loss  -1.0444 | EMA train mse0 0.1054 acc 0.877 | val mse0 0.0917 acc 0.869 | 1650s
+    ep   30/30  loss  -1.0324 | EMA train mse0 0.1048 acc 0.877 | val mse0 0.0918 acc 0.869 | 2472s
+[round 2] closed-loop 97.64  expert-normalised 0.699  val mse0 0.0918 acc 0.869  {'beta': 0.25, 'collect_return': 109.84053039550781}
+-- round 3: collected 40960 rows  beta 0.125  mixed-rollout return 106.59  plan 74.8s/step  total 1503s
+    ep    1/30  loss  -0.8523 | EMA train mse0 0.1103 acc 0.872 | val mse0 0.0933 acc 0.868 | 106s
+    ep   10/30  loss  -0.8252 | EMA train mse0 0.1092 acc 0.873 | val mse0 0.0936 acc 0.869 | 1015s
+    ep   20/30  loss  -1.0219 | EMA train mse0 0.1087 acc 0.875 | val mse0 0.0937 acc 0.870 | 2103s
+    ep   30/30  loss  -0.9605 | EMA train mse0 0.1089 acc 0.874 | val mse0 0.0937 acc 0.870 | 3120s
+[round 3] closed-loop 101.80  expert-normalised 0.769  val mse0 0.0937 acc 0.870  {'beta': 0.125, 'collect_return': 106.59139251708984}
+-- round 4: collected 40960 rows  beta 0.062  mixed-rollout return 103.49  plan 73.5s/step  total 1476s
+    ep    1/30  loss  -0.7133 | EMA train mse0 0.1123 acc 0.867 | val mse0 0.0947 acc 0.870 | 127s
+    ep   10/30  loss  -0.9112 | EMA train mse0 0.1111 acc 0.868 | val mse0 0.0940 acc 0.870 | 1206s
+    ep   20/30  loss  -0.9348 | EMA train mse0 0.1104 acc 0.867 | val mse0 0.0940 acc 0.870 | 2402s
+    ep   30/30  loss  -0.9148 | EMA train mse0 0.1102 acc 0.868 | val mse0 0.0945 acc 0.870 | 3644s
+[round 4] closed-loop 102.31  expert-normalised 0.771  val mse0 0.0945 acc 0.870  {'beta': 0.0625, 'collect_return': 103.4901123046875}
+-- round 5: collected 40960 rows  beta 0.031  mixed-rollout return 103.47  plan 76.1s/step  total 1529s
+    ep    1/30  loss  -0.7929 | EMA train mse0 0.1152 acc 0.864 | val mse0 0.0944 acc 0.871 | 145s
+    ep   10/30  loss  -0.7325 | EMA train mse0 0.1151 acc 0.865 | val mse0 0.0947 acc 0.871 | 1400s
+    ep   20/30  loss  -0.8235 | EMA train mse0 0.1148 acc 0.865 | val mse0 0.0931 acc 0.870 | 2842s
+    ep   30/30  loss  -0.8630 | EMA train mse0 0.1146 acc 0.865 | val mse0 0.0938 acc 0.871 | 4266s
+[round 5] closed-loop 103.99  expert-normalised 0.795  val mse0 0.0938 acc 0.871  {'beta': 0.03125, 'collect_return': 103.47383880615234}
+-- round 6: collected 40960 rows  beta 0.016  mixed-rollout return 104.92  plan 86.1s/step  total 1730s
+    ep    1/30  loss  -0.7860 | EMA train mse0 0.1168 acc 0.863 | val mse0 0.0946 acc 0.870 | 189s
+    ep   10/30  loss  -0.6351 | EMA train mse0 0.1161 acc 0.864 | val mse0 0.0951 acc 0.871 | 2067s
+    ep   20/30  loss  -0.8131 | EMA train mse0 0.1151 acc 0.865 | val mse0 0.0943 acc 0.870 | 3965s
+    ep   30/30  loss  -0.9262 | EMA train mse0 0.1150 acc 0.865 | val mse0 0.0942 acc 0.870 | 5827s
+[round 6] closed-loop 104.80  expert-normalised 0.809  val mse0 0.0942 acc 0.870  {'beta': 0.015625, 'collect_return': 104.9154281616211}
+-- round 7: collected 40960 rows  beta 0.008  mixed-rollout return 105.11  plan 84.8s/step  total 1704s
+    ep    1/30  loss  -0.7909 | EMA train mse0 0.1171 acc 0.864 | val mse0 0.0935 acc 0.870 | 181s
+    ep   10/30  loss  -0.7588 | EMA train mse0 0.1165 acc 0.864 | val mse0 0.0936 acc 0.870 | 2048s
+    ep   20/30  loss  -0.7671 | EMA train mse0 0.1156 acc 0.865 | val mse0 0.0936 acc 0.870 | 3847s
+    ep   30/30  loss  -0.8692 | EMA train mse0 0.1152 acc 0.865 | val mse0 0.0953 acc 0.870 | 5626s
+[round 7] closed-loop 105.53  expert-normalised 0.817  val mse0 0.0953 acc 0.870  {'beta': 0.0078125, 'collect_return': 105.10750579833984}
+-- round 8: collected 40960 rows  beta 0.004  mixed-rollout return 106.38  plan 72.0s/step  total 1445s
+    ep    1/30  loss  -0.7632 | EMA train mse0 0.1156 acc 0.860 | val mse0 0.0956 acc 0.868 | 211s
+    ep   10/30  loss  -0.7103 | EMA train mse0 0.1141 acc 0.860 | val mse0 0.0950 acc 0.869 | 2007s
+    ep   20/30  loss  -0.8573 | EMA train mse0 0.1141 acc 0.860 | val mse0 0.0943 acc 0.870 | 4067s
+    ep   30/30  loss  -0.8164 | EMA train mse0 0.1134 acc 0.860 | val mse0 0.0947 acc 0.870 | 6276s
+[round 8] closed-loop 105.45  expert-normalised 0.817  val mse0 0.0947 acc 0.870  {'beta': 0.00390625, 'collect_return': 106.38009643554688}
+best round by monitor: 8  norm 0.817
+FINAL (best round 8): student 107.75 stay 51.08 expert 118.89 norm 0.835  paired vs stay +56.67 (54.46125793457031, 58.90238571166992)
+wrote results2/T_dagger/seed9/summary.json
+[T_online-masked s0p0] it   15 eval   88.87 out 0.0609  train   83.33  kl nan  clipfrac nan  logstd -1.61  (25s)
+[T_online-masked s0p0] it   30 eval   88.87 out 0.0609  train   81.82  kl nan  clipfrac nan  logstd -1.61  (50s)
+[T_online-masked s0p0] it   45 eval   88.87 out 0.0609  train   79.57  kl nan  clipfrac nan  logstd -1.61  (76s)
+[T_online-masked s0p0] it   60 eval   88.87 out 0.0609  train   77.46  kl nan  clipfrac nan  logstd -1.61  (101s)
+[T_online-masked s0p0] it   75 eval   88.87 out 0.0609  train   85.07  kl nan  clipfrac nan  logstd -1.61  (126s)
+[T_online-masked s0p0] it   90 eval   88.87 out 0.0609  train   80.54  kl nan  clipfrac nan  logstd -1.61  (151s)
+[T_online-masked s0p0] it  105 eval   89.13 out 0.0634  train   80.57  kl 0.0533  clipfrac 0.040  logstd -1.61  (197s)
+[T_online-masked s0p0] it  120 eval   87.50 out 0.0552  train   89.89  kl 0.0476  clipfrac 0.032  logstd -1.61  (296s)
+[T_online-masked s0p0] it  135 eval   93.10 out 0.0865  train   97.02  kl 0.0621  clipfrac 0.025  logstd -1.61  (389s)
+[T_online-masked s0p0] it  150 eval   96.38 out 0.0801  train   99.35  kl 0.0459  clipfrac 0.035  logstd -1.61  (483s)
+[T_online-masked s0p0] it  165 eval   97.77 out 0.0764  train   96.23  kl 0.0596  clipfrac 0.024  logstd -1.62  (578s)
+[T_online-masked s0p0] it  180 eval   97.00 out 0.0667  train  100.61  kl 0.0669  clipfrac 0.082  logstd -1.62  (673s)
+[T_online-masked s0p0] it  195 eval  100.44 out 0.0700  train   96.93  kl 0.0499  clipfrac 0.069  logstd -1.62  (767s)
+[T_online-masked s0p0] it  210 eval   99.70 out 0.0622  train   99.19  kl 0.0911  clipfrac 0.046  logstd -1.61  (860s)
+[T_online-masked s0p0] it  225 eval   99.49 out 0.0762  train  103.19  kl 0.0742  clipfrac 0.040  logstd -1.62  (957s)
+[T_online-masked s0p0] it  240 eval  100.17 out 0.0771  train  103.75  kl 0.0851  clipfrac 0.046  logstd -1.62  (1053s)
+[T_online-masked s0p0] it  255 eval  100.12 out 0.0904  train   97.72  kl 0.0642  clipfrac 0.029  logstd -1.62  (1139s)
+[T_online-masked s0p0] it  270 eval  100.49 out 0.0834  train  104.50  kl 0.1056  clipfrac 0.039  logstd -1.62  (1229s)
+[T_online-masked s0p0] it  285 eval   99.81 out 0.0974  train  101.13  kl 0.0980  clipfrac 0.081  logstd -1.62  (1309s)
+[T_online-masked s0p0] it  300 eval  100.18 out 0.0950  train  101.93  kl 0.0864  clipfrac 0.025  logstd -1.62  (1389s)
+[T_online-masked s0p0] it  315 eval  101.41 out 0.1080  train  101.40  kl 0.1009  clipfrac 0.034  logstd -1.62  (1475s)
+[T_online-masked s0p0] it  330 eval  102.29 out 0.1098  train   99.88  kl 0.0569  clipfrac 0.021  logstd -1.62  (1568s)
+[T_online-masked s0p0] it  345 eval  100.79 out 0.1053  train   99.96  kl 0.0757  clipfrac 0.034  logstd -1.62  (1659s)
+[T_online-masked s0p0] it  360 eval  100.51 out 0.1019  train   96.18  kl 0.0667  clipfrac 0.006  logstd -1.62  (1740s)
+[T_online-masked s0p0] it  375 eval  102.34 out 0.1025  train  101.71  kl 0.0879  clipfrac 0.055  logstd -1.62  (1831s)
+[T_online-masked s0p0] it  390 eval  103.87 out 0.0875  train  104.64  kl 0.0926  clipfrac 0.045  logstd -1.62  (1905s)
+[T_online-masked s0p0] it  405 eval  104.95 out 0.0782  train  106.54  kl 0.0595  clipfrac 0.048  logstd -1.62  (1989s)
+[T_online-masked s0p0] it  420 eval  101.94 out 0.0804  train   98.49  kl 0.0940  clipfrac 0.072  logstd -1.62  (2072s)
+[T_online-masked s0p0] it  435 eval  104.25 out 0.0861  train  104.49  kl 0.0668  clipfrac 0.040  logstd -1.62  (2149s)
+[T_online-masked s0p0] it  450 eval  104.60 out 0.0865  train  101.95  kl 0.0772  clipfrac 0.053  logstd -1.62  (2225s)
+
+final-iteration eval return (mean over eval seeds), per training seed:
+  masked    [104.6]  mean 104.60  95% CI over seeds [104.6 104.6]
+logs/time_dagger.txt:	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:03:46
+logs/time_online.txt:	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:14.87
+remove afterwards: rm -r results2/T_dagger results2/online/T_online
+TIMING_DONE

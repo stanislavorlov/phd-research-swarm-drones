@@ -1,0 +1,32 @@
+60 scenarios, 4 independent restart seeds, planner 4x4x80
+  step  1/20  h=19  gaps per rep [2.75  2.525 2.462 1.712]  (24s)
+  step  2/20  h=18  gaps per rep [2.027 2.534 1.524 2.214]  (46s)
+  step  3/20  h=17  gaps per rep [1.943 1.618 1.996 1.402]  (66s)
+  step  4/20  h=16  gaps per rep [1.826 1.746 1.547 1.562]  (86s)
+  step  5/20  h=15  gaps per rep [0.975 1.975 1.439 1.504]  (103s)
+  step  6/20  h=14  gaps per rep [1.201 1.048 0.857 1.441]  (121s)
+  step  7/20  h=13  gaps per rep [0.918 0.725 1.264 0.796]  (136s)
+  step  8/20  h=12  gaps per rep [1.191 1.063 1.078 0.904]  (152s)
+  step  9/20  h=11  gaps per rep [1.006 0.891 0.525 0.587]  (168s)
+  step 10/20  h=10  gaps per rep [0.659 0.661 0.603 0.64 ]  (182s)
+  step 11/20  h= 9  gaps per rep [0.62  0.728 0.941 0.77 ]  (195s)
+  step 12/20  h= 8  gaps per rep [0.594 0.691 0.551 0.551]  (208s)
+  step 13/20  h= 7  gaps per rep [0.464 0.337 0.37  0.425]  (218s)
+  step 14/20  h= 6  gaps per rep [0.456 0.402 0.388 0.432]  (229s)
+  step 15/20  h= 5  gaps per rep [0.241 0.356 0.453 0.293]  (237s)
+  step 16/20  h= 4  gaps per rep [0.396 0.421 0.431 0.372]  (246s)
+  step 17/20  h= 3  gaps per rep [0.268 0.358 0.307 0.268]  (251s)
+  step 18/20  h= 2  gaps per rep [0.211 0.253 0.236 0.296]  (255s)
+  step 19/20  h= 1  gaps per rep [0.186 0.212 0.214 0.196]  (260s)
+  step 20/20  h= 0  gaps per rep [0.195 0.195 0.195 0.195]  (260s)
+
+== branch gap Q_A - Q_B: 1200 states x 4 repeats
+  mean gap per repeat           [0.906 0.937 0.869 0.828]   (paper: +0.857 on all 6,000 states)
+  sd of gap across states        [2.087 2.249 1.938 2.167]   (paper: 1.933)
+  per-state sd across repeats    1.749   ratio to across-state sd 0.829
+  ICC of the gap across repeats  0.315
+  weak better, per repeat        [0.212 0.198 0.185 0.21 ]   (paper: 0.206)
+  sign identical in all repeats  0.558
+  weak better in EVERY repeat    0.028
+  immediate part (no search noise): +0.230
+saved results2/final/j_noise.npz
