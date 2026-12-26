@@ -140,6 +140,8 @@ def fig3(a):
     qd_norm = None
     if qd and "QD_strong" in qd["results"]:
         qd_norm = (np.mean(qd["results"]["QD_strong"]["returns"]) - stay) / den
+    if not rows:
+        print("Fig 3: no offline results found under", os.path.abspath(a.root), "; skipped"); return
     rows.sort(key=lambda r: r[3].mean())
     print(f"Fig 3 (test, n=1024 scenarios, stay {stay:.2f}, den {den:.2f}; interval = t 95% CI over students):")
     for lab, key, ret, norm in rows[::-1]:
@@ -154,7 +156,7 @@ def fig3(a):
         jit = (np.arange(len(norm)) - (len(norm) - 1) / 2) * 0.06
         ax.scatter(norm, y + jit, s=9, color=c, alpha=0.45, lw=0, zorder=3)
         ax.errorbar(m, y, xerr=h, fmt="o", ms=4.5, color=c, ecolor=c, elinewidth=1.4, capsize=2.5, zorder=4)
-        ax.text(m + h + 0.008, y, f"{m:.3f}", va="center", fontsize=7.5, color=c)
+        ax.text(max(m + h, norm.max()) + 0.008, y, f"{m:.3f}", va="center", fontsize=7.5, color=c)   # clear of the points
     if qd_norm is not None:
         ax.axvline(qd_norm, color=AQUA, lw=1.1, ls=(0, (4, 2)))
         ax.text(qd_norm - 0.006, len(rows) - 0.55, f"DAgger, strong\nlabels ({qd_norm:.3f})",
@@ -298,7 +300,7 @@ def fig5(a):
         mk = "^" if src == "learned" else ("s" if arm == "P_rand" else "o")
         ax.errorbar(x, m, yerr=None if one else h, fmt=mk, ms=5, mfc="white" if one else c, mec=c, color=c,
                     elinewidth=1.2, capsize=2.5, zorder=4)
-        dx, dy, ha = {"P_rand": (1.2, -2.4, "left"), "P_hard": (1.2, 1.6, "left"), "P1_pairs": (1.0, -2.6, "left"),
+        dx, dy, ha = {"P_rand": (1.2, -2.4, "left"), "P_hard": (-1.2, 1.6, "right"), "P1_pairs": (1.0, -2.6, "left"),
                       "P05_pairs": (-1.2, 1.4, "right")}.get(arm, (1.2, 1.4, "left"))
         ax.text(x + dx, m + dy, lab + (" (1 seed)" if one else ""), fontsize=7.5, color=c, ha=ha)
         clamp = np.nanmean(np.isclose(r[:, 2], r[:, 3])) if np.isfinite(r[:, 2]).any() else 0
@@ -320,6 +322,7 @@ def fig5(a):
     ax.legend(fontsize=7.5, loc="upper right")
     ax.set_xlabel(r"effective sample size $n_{\rm eff}$ (% of 96,000 rows)"); ax.set_ylabel("monitor return")
     ax.set_xlim(0, 105); ax.grid(color=GRID, lw=0.5); ax.set_axisbelow(True)
+    lo, hi = ax.get_ylim(); ax.set_ylim(lo - 6, hi + 4)   # room for the clamp note below the bars and the legend above them
     save(fig, a.out, "fig_neff")
 
 
@@ -332,6 +335,15 @@ def main():
     ap.add_argument("--warmup", type=int, default=100, help="critic warm-up iterations to shade in Fig 4")
     ap.add_argument("--only", nargs="*", type=int, default=[2, 3, 4, 5])
     a = ap.parse_args()
+    if not os.path.isdir(a.root) and not os.path.isabs(a.root):
+        # run from anywhere: look for the results folder next to this script, or in its v2/ subfolder
+        here = os.path.dirname(os.path.abspath(__file__))
+        for base in (here, os.path.join(here, "v2"), os.path.dirname(here)):
+            if os.path.isdir(os.path.join(base, a.root)):
+                print(f"--root {a.root} not found in {os.getcwd()}; using {base}")
+                os.chdir(base); break
+        else:
+            raise SystemExit(f"--root {a.root} not found; run from the folder that holds it (v2/) or pass --root")
     for k in a.only:
         {2: fig2, 3: fig3, 4: fig4, 5: fig5}[k](a)
 
