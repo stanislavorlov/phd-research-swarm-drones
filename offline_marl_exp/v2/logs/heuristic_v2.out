@@ -1,0 +1,8 @@
+
+1024 scenarios from seed 900000; reference found
+  stay_put     return    50.56   normalized 0.000   outage 0.1276
+  stay_sense   return    60.27   normalized 0.136   outage 0.0360
+  lloyd_keep   return    64.01   normalized 0.189   outage 0.0270
+  lloyd_sense  return    78.40   normalized 0.391   outage 0.0064
+  local_sense  return    73.38   normalized 0.321   outage 0.0083
+HEUR_DONE

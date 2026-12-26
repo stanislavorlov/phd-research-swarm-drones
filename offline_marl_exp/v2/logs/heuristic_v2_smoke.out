@@ -1,0 +1,7 @@
+
+4 scenarios from seed 800000; reference NOT found
+  stay_put     return    51.81   normalized   -     outage 0.1461
+  stay_sense   return    58.84   normalized   -     outage 0.0793
+  lloyd_keep   return    71.16   normalized   -     outage 0.0309
+  lloyd_sense  return    86.41   normalized   -     outage 0.0043
+  local_sense  return    82.82   normalized   -     outage 0.0035
