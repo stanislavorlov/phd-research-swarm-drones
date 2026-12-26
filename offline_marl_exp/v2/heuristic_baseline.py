@@ -1,23 +1,24 @@
 """
-heuristic_baseline.py -- simple decentralized heuristics in the papers' units   (audit P1, S7)
+heuristic_baseline.py (v2) -- simple heuristics in the papers' units   (audit P1, S7)
 
-Two policies, both deterministic, evaluated exactly like a student (evalproto.returns on the same seeds):
+v1 scored below stay-put (32.1 and 19.4 against 50.6) because of three design flaws, fixed here:
+  1. channels: every UAV switched at the same step on the others' stale channels, so they could pile onto one
+     channel. Now ASYNCHRONOUS: at step t only UAV (t mod N) may switch, and it sees the others' CURRENT channels.
+  2. lloyd placement: Lloyd was re-solved from a fresh farthest-point init every step, so targets jumped and UAVs
+     oscillated. Now each UAV's center is warm-started from its own position (one center per UAV, no matching).
+  3. local placement: UAVs chased the same centroid and bunched. Now each UAV moves to the centroid of the users
+     for which it is the NEAREST of the UAVs it can see (a local Voronoi cell within radius k).
 
-  lloyd_sense : CENTRALIZED placement, DECENTRALIZED channels. At t = 0, Lloyd centers of the current users are
-                matched to UAVs (Hungarian); each UAV then moves toward its center (re-computed every step from the
-                current users) at up to vmax. Each UAV picks the channel with the lowest co-channel power it senses
-                at its own position, from the OTHER UAVs' channels at the previous step (the one-step-delayed rule
-                of paper 1, Sec. 4.2), and switches only if that lowers the sensed power by more than --hyst.
-  local_sense : FULLY LOCAL. Each UAV moves toward the centroid of the users within radius k (stays if none) and
-                uses the same sensed-power channel rule.
-
-Both see what a deployed UAV could plausibly see (local users, sensed power) except lloyd_sense's placement, which
-uses all user positions; report it as an upper reference for placement.
+Policies (deterministic, evaluated exactly like a student, evalproto.returns on the same seeds):
+  stay_sense   no movement, asynchronous sensed-power channel rule    -- isolates the channel rule
+  lloyd_keep   Lloyd tracking (all users), initial channels kept        -- isolates placement
+  lloyd_sense  Lloyd tracking (all users) + channel rule               -- centralized placement, local channels
+  local_sense  local Voronoi within k + channel rule                    -- fully local
+Channel rule: switch to the channel with the lowest co-channel power sensed at the UAV's position, only if it is
+lower than the current channel's by more than --hyst (relative).
 
     python3 heuristic_baseline.py --smoke
-    python3 heuristic_baseline.py --seed0 900000 --n 1024 --planner strong++     # frozen test set, paper 1 units
-
-Prints return, normalized score (ratio of means, the papers' convention) and outage, next to stay-put.
+    python3 heuristic_baseline.py --seed0 900000 --n 1024 --planner strong++
 
 NOTE: written without being executed by its author. Run --smoke first.
 """
@@ -25,67 +26,62 @@ from __future__ import annotations
 import argparse, json, os
 import numpy as np
 import torch
-from scipy.optimize import linear_sum_assignment
 
 from commenv import EnvConfig, StayPut
 from evalproto import returns
 
 
-def lloyd(users, n, iters=8):
-    cen = [users[0]]
-    for _ in range(n - 1):
-        d = np.min([((users - c) ** 2).sum(1) for c in cen], 0)
-        cen.append(users[d.argmax()])
-    cen = np.array(cen, float)
-    for _ in range(iters):
-        a = ((users[:, None] - cen[None]) ** 2).sum(-1).argmin(1)
-        for m in range(n):
-            if (a == m).any():
-                cen[m] = users[a == m].mean(0)
-    return cen
+def gain(a, b, cfg):
+    d2 = ((a[:, None] - b[None]) ** 2).sum(-1)
+    return (d2 + cfg.H ** 2) ** (-cfg.alpha / 2.0)
 
 
-class SensePolicy:
-    def __init__(self, mode="lloyd_sense", k=6.0, hyst=0.10):
-        self.mode, self.k, self.hyst = mode, k, hyst
-        self.name = mode
+class Heuristic:
+    def __init__(self, move="lloyd", chan=True, k=6.0, hyst=0.10, lloyd_iters=3):
+        self.move, self.chan, self.k, self.hyst, self.iters = move, chan, k, hyst, lloyd_iters
+        self.name = f"{move}_{'sense' if chan else 'keep'}"
 
-    def _sensed(self, uav, ch, cfg):
-        # uav [N,2], ch [N] -> sensed co-channel power per (UAV, channel), excluding the UAV itself
-        d2 = ((uav[:, None] - uav[None]) ** 2).sum(-1)
-        g = (d2 + cfg.H ** 2) ** (-cfg.alpha / 2.0)
-        np.fill_diagonal(g, 0.0)
-        C = cfg.n_channels
-        onehot = np.eye(C)[ch]                       # [N,C]
-        return g @ onehot                            # [N,C]
+    def _targets(self, uav, users, cfg):
+        N = len(uav)
+        if self.move == "stay":
+            return uav.copy()
+        if self.move == "lloyd":                       # warm-started Lloyd: center i stays tied to UAV i
+            cen = uav.copy()
+            for _ in range(self.iters):
+                a = ((users[:, None] - cen[None]) ** 2).sum(-1).argmin(1)
+                for m in range(N):
+                    if (a == m).any():
+                        cen[m] = users[a == m].mean(0)
+            return cen
+        # local Voronoi: users within k of UAV i for which i is the nearest among the UAVs i can see
+        tgt = uav.copy()
+        dU = np.sqrt(((users[:, None] - uav[None]) ** 2).sum(-1))          # [U,N]
+        dP = np.sqrt(((uav[:, None] - uav[None]) ** 2).sum(-1))            # [N,N]
+        for i in range(N):
+            vis = np.flatnonzero(dP[i] <= self.k)                          # includes i itself
+            mine = (dU[:, i] <= self.k) & (dU[:, vis].argmin(1) == np.flatnonzero(vis == i)[0])
+            if mine.any():
+                tgt[i] = users[mine].mean(0)
+        return tgt
 
     def act(self, env, obs):
         cfg = env.cfg; B, N = env.B, cfg.n_agents
-        uav = env.uav.cpu().numpy(); ch = env.ch.cpu().numpy()
+        uav = env.uav.cpu().numpy(); ch = env.ch.cpu().numpy().copy()
         t = min(int(env.t), env.users_traj.shape[1] - 1)
-        users = env.users_traj[:, t].cpu().numpy()   # [B,U,2] current user positions
-        disp = np.zeros((B, N, 2)); ch_new = ch.copy()
+        users = env.users_traj[:, t].cpu().numpy()
+        disp = np.zeros((B, N, 2))
+        who = int(env.t) % N                                               # asynchronous: one UAV per step
         for b in range(B):
-            if self.mode == "lloyd_sense":
-                cen = lloyd(users[b], N)
-                cost = ((uav[b][:, None] - cen[None]) ** 2).sum(-1)
-                r, c = linear_sum_assignment(cost)
-                target = cen[c[np.argsort(r)]]
-            else:
-                target = uav[b].copy()
-                for i in range(N):
-                    near = ((users[b] - uav[b][i]) ** 2).sum(1) <= self.k ** 2
-                    if near.any():
-                        target[i] = users[b][near].mean(0)
-            step = (target - uav[b]) / cfg.vmax
-            nrm = np.linalg.norm(step, axis=1, keepdims=True)
-            disp[b] = step / np.maximum(1.0, nrm)
-            P = self._sensed(uav[b], ch[b], cfg)      # previous-step channels of the others
-            for i in range(N):
-                best = int(P[i].argmin())
-                if P[i, best] < (1.0 - self.hyst) * P[i, ch[b][i]]:
-                    ch_new[b][i] = best
-        return torch.as_tensor(disp, dtype=torch.float32), torch.as_tensor(ch_new, dtype=torch.long)
+            tgt = self._targets(uav[b], users[b], cfg)
+            step = (tgt - uav[b]) / cfg.vmax
+            disp[b] = step / np.maximum(1.0, np.linalg.norm(step, axis=1, keepdims=True))
+            if self.chan:
+                g = gain(uav[b], uav[b], cfg); np.fill_diagonal(g, 0.0)
+                P = g[who] @ np.eye(cfg.n_channels)[ch[b]]                 # power at UAV `who`, per channel
+                best = int(P.argmin())
+                if P[best] < (1.0 - self.hyst) * P[ch[b][who]]:
+                    ch[b][who] = best
+        return torch.as_tensor(disp, dtype=torch.float32), torch.as_tensor(ch, dtype=torch.long)
 
 
 def main():
@@ -94,31 +90,33 @@ def main():
     ap.add_argument("--n", type=int, default=256)
     ap.add_argument("--k", type=float, default=6.0)
     ap.add_argument("--hyst", type=float, default=0.10)
-    ap.add_argument("--planner", default="strong++", help="reference budget, for the normalized score")
-    ap.add_argument("--refs", default=None, help="refs npz from final_eval.py (stay, expert); default: results2/final/refs_<seed0>_<n>_<planner>.npz")
+    ap.add_argument("--planner", default="strong++")
+    ap.add_argument("--refs", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     if a.smoke:
         a.n = 4
     cfg = EnvConfig()
     seeds = list(range(a.seed0, a.seed0 + a.n))
+    pols = [Heuristic("stay", True, a.k, a.hyst), Heuristic("lloyd", False, a.k, a.hyst),
+            Heuristic("lloyd", True, a.k, a.hyst), Heuristic("local", True, a.k, a.hyst)]
     rs, os_ = returns(StayPut(), seeds, cfg)
-    out = {"stay_put": (float(rs.mean()), float(os_.mean()))}
-    for mode in ("lloyd_sense", "local_sense"):
-        r, o = returns(SensePolicy(mode, a.k, a.hyst), seeds, cfg)
-        out[mode] = (float(r.mean()), float(o.mean()))
+    out = {"stay_put": dict(returns=rs.tolist(), mean=float(rs.mean()), outage=float(os_.mean()))}
+    for p in pols:
+        r, o = returns(p, seeds, cfg)
+        out[p.name] = dict(returns=r.tolist(), mean=float(r.mean()), outage=float(o.mean()))
     ref = a.refs or f"results2/final/refs_{a.seed0}_{a.n}_{a.planner}.npz"
-    planner = None
-    if os.path.exists(ref):
-        z = np.load(ref); planner = float(np.mean(z[[k for k in z.files if "exp" in k][0]]))
-    print(f"\n{len(seeds)} scenarios from seed {a.seed0}; reference file {'found' if planner else 'NOT found (no normalized score)'}")
-    for k_, (r, o) in out.items():
-        ns = f"{(r - out['stay_put'][0]) / (planner - out['stay_put'][0]):.3f}" if planner else "  -  "
-        print(f"  {k_:12s} return {r:8.2f}   normalized {ns}   outage {o:.4f}")
+    planner = float(np.mean(np.load(ref)["expert"])) if os.path.exists(ref) else None
+    s = out["stay_put"]["mean"]
+    print(f"\n{len(seeds)} scenarios from seed {a.seed0}; reference {'found' if planner else 'NOT found'}")
+    for k_, v in out.items():
+        ns = f"{(v['mean'] - s) / (planner - s):.3f}" if planner else "  -  "
+        print(f"  {k_:12s} return {v['mean']:8.2f}   normalized {ns}   outage {v['outage']:.4f}")
     if not a.smoke:
-        os.makedirs("results2/final", exist_ok=True)
-        json.dump(dict(seed0=a.seed0, n=a.n, k=a.k, hyst=a.hyst, results=out, planner=planner),
-                  open(f"results2/final/heuristic_{a.seed0}_{a.n}.json", "w"), indent=1)
+        json.dump(dict(version=2, seed0=a.seed0, n=a.n, k=a.k, hyst=a.hyst, planner=planner,
+                       results={k_: {kk: vv for kk, vv in v.items() if kk != "returns"} for k_, v in out.items()},
+                       per_scenario={k_: v["returns"] for k_, v in out.items()}),
+                  open(f"results2/final/heuristic_v2_{a.seed0}_{a.n}.json", "w"))
 
 
 if __name__ == "__main__":
